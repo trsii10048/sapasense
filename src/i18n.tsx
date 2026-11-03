@@ -3,7 +3,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react'
 // ─── Vietnamese strings ───────────────────────────────
 const VI = {
   welcome: {
-    eyebrow:  'SapaSense · Lộ trình cá nhân hóa',
+    eyebrow:  'SapaSense Smoky· Lộ trình cá nhân hóa',
     title1:   'Sa Pa',
     title2:   'của tôi',
     title3:   'hôm nay',
