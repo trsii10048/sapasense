@@ -4,7 +4,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react'
 const VI = {
   welcome: {
     eyebrow:  'SapaSense Smoky· Lộ trình cá nhân hóa',
-    title1:   'Sa Pa',
+    title1:   'Sa Pa - Lào Cai',
     title2:   'của tôi',
     title3:   'hôm nay',
     subtitle: 'Không có hai lộ trình nào giống nhau —\nvì bạn hôm nay không giống bạn hôm qua.',
