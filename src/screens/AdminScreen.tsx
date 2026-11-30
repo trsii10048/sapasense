@@ -289,8 +289,8 @@ function PlaceForm({ place, isNew, onSave, onClose }: { place: PlaceDraft; isNew
   }
   const inp = { width:'100%', padding:'0.6rem 0.75rem', fontSize:'0.83rem', border:`1px solid ${A.border}`, fontFamily:"'Be Vietnam Pro',sans-serif", outline:'none' }
   const lbl = { fontSize:'0.75rem', color:A.muted, display:'block', marginBottom:4 }
-  const latOk = Number.isFinite(+form.lat) && form.lat !== '' && +form.lat > 20.5 && +form.lat < 21.5
-  const lngOk = Number.isFinite(+form.lng) && form.lng !== '' && +form.lng > 105.4 && +form.lng < 106.3
+  const latOk = String(form.lat).trim() !== '' && Number.isFinite(+form.lat)
+  const lngOk = String(form.lng).trim() !== '' && Number.isFinite(+form.lng)
   const valid = !!form.name?.trim() && latOk && lngOk
   const submit = () => {
     if (!valid) return
