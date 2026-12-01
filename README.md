@@ -91,3 +91,14 @@ Chạy thử cục bộ: `npm run sync-server`.
 
 ## Giấy phép
 Mã nguồn theo giấy phép MIT (xem `LICENSE`). Ảnh trong `public/places/` và dữ liệu địa điểm không thuộc giấy phép này; hãy bảo đảm bạn có quyền sử dụng trước khi công khai.
+
+## Thêm địa điểm bằng script (tự commit + push)
+
+```bash
+npm run place:add
+```
+
+Script hỏi lần lượt các trường giống form "Thêm địa điểm" trong Admin (tên, khu vực, toạ độ — dán được cặp `lat, lng` từ Google Maps —, loại, chi phí, thời gian, trong nhà, mô tả, mẹo, ảnh, badges, tâm trạng, nhóm, thời điểm, giờ mở cửa, địa chỉ…), tự sinh mã (`SP033`, `AM020`…), thêm vào `src/data/places.ts`, copy ảnh vào `public/places/`, rồi `git pull --rebase` → `git add` → `git commit` → `git push`.
+
+Tuỳ chọn: `-- --dry-run` (chỉ xem trước) · `-- --no-push` · `-- --no-git` · `-- --test` (chạy test trước khi commit) · `-- --no-pull` · `-- --yes`.
+Lưu ý: script không giới hạn toạ độ, nhưng `recommend.test.ts` vẫn kiểm tra toạ độ trong khung Sa Pa. Nếu app dùng `VITE_API_URL` (Cloudflare D1), chạy thêm `npm run db:push` để đẩy dữ liệu mới lên máy chủ.

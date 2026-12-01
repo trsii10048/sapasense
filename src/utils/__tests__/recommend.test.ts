@@ -401,10 +401,10 @@ describe('place data sanity', () => {
       expect(p.cost, p.id).toBeGreaterThanOrEqual(0)
     }
   })
-  it('ids are unique and the 59 Sa Pa places (35 + 24 from mammamia)  are present', () => {
+  it('ids are unique and at least the original 59 Sa Pa places (35 + 24 from mammamia) are present', () => {
     expect(new Set(PLACES.map(p => p.id)).size).toBe(PLACES.length)
-    expect(PLACES).toHaveLength(59)
-    expect(PLACES.filter(p => p.type === 'lodging')).toHaveLength(18)
+    expect(PLACES.length).toBeGreaterThanOrEqual(59)   // >= : địa điểm thêm bằng `npm run place:add` không làm hỏng test
+    expect(PLACES.filter(p => p.type === 'lodging').length).toBeGreaterThanOrEqual(18)
   })
   it('place data is Sa Pa only (no leftovers from the Hanoi build)', () => {
     expect(JSON.stringify(PLACES)).not.toMatch(/Hà Nội|Hoàn Kiếm|Hanoi/)

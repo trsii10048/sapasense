@@ -14,7 +14,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:push": "tsx scripts/seed.ts && npx wrangler d1 execute sapasense --remote --file=sync-server/seed.sql --config sync-server/wrangler.toml",
     "deploy:api": "npx wrangler deploy --config sync-server/wrangler.toml",
-    "verify:places": "tsx scripts/verify-places.ts"
+    "verify:places": "tsx scripts/verify-places.ts",
+    "place:add": "node scripts/add-place.mjs"
   },
   "dependencies": {
     "gsap": "^3.12.7",
