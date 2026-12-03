@@ -48,6 +48,7 @@ const DRY = flag('--dry-run'), NO_GIT = flag('--no-git') || DRY, NO_PUSH = flag(
 // ── tiện ích ──────────────────────────────────────────────────────────────
 const c = (n, s) => (process.stdout.isTTY ? `\x1b[${n}m${s}\x1b[0m` : s)
 const bold = (s) => c(1, s), dim = (s) => c(2, s), green = (s) => c(32, s), red = (s) => c(31, s), yellow = (s) => c(33, s)
+const REQ = bold(red('[BẮT BUỘC]'))
 const fail = (msg) => { console.error(red('✗ ' + msg)); process.exit(1) }
 
 const git = (args, opts = {}) =>
@@ -65,7 +66,7 @@ async function ask(q, def = '') {
   return v === '' ? String(def) : v
 }
 async function askRequired(q) {
-  for (;;) { const v = await ask(q + ' *'); if (v) return v; console.log(red('  Bắt buộc phải nhập.')) }
+  for (;;) { const v = await ask(`${REQ} ${bold(q)}`); if (v) return v; console.log(red('  ✗ Mục này bắt buộc, không được để trống.')) }
 }
 /** Chọn 1 mục: gõ số hoặc giá trị. */
 async function pickOne(label, options, defValue) {
@@ -141,7 +142,9 @@ const closeIdx = arrStart >= 0 ? closeRe.exec(src)?.index ?? -1 : -1
 if (closeIdx < 0) fail('Không tìm thấy mảng RAW_PLACES trong places.ts (cấu trúc file đã đổi?).')
 
 // ── nhập thông tin ────────────────────────────────────────────────────────
-console.log(bold('\n➕ Thêm địa điểm mới') + dim('  (* = bắt buộc, Enter = dùng giá trị mặc định trong [ ])\n'))
+console.log(bold('\n➕ Thêm địa điểm mới'))
+console.log(`   ${REQ} chỉ có 3 mục: ${bold('Tên')}, ${bold('Vĩ độ')}, ${bold('Kinh độ')}.`)
+console.log(dim('   Các mục còn lại: Enter = dùng giá trị mặc định trong [ ] hoặc bỏ trống.\n'))
 
 const name = await askRequired('Tên')
 if (existingNames.has(name.toLowerCase()) && !(await askYesNo(yellow('  ⚠ Đã có địa điểm trùng tên. Vẫn thêm?'), false))) { rl.close(); fail('Đã huỷ.') }
@@ -153,11 +156,11 @@ const area = /^\d+$/.test(areaIn) && areas[Number(areaIn) - 1] ? areas[Number(ar
 
 let lat, lng
 for (;;) {
-  const a = await ask('\nVĩ độ (lat) — hoặc dán luôn cặp "lat, lng" copy từ Google Maps')
+  const a = await ask(`\n${REQ} ${bold('Vĩ độ (lat)')} — hoặc dán luôn cặp "lat, lng" copy từ Google Maps`)
   const pair = a.match(/^(-?\d+\.\d+)\s*[,;]\s*(-?\d+\.\d+)$/) || a.match(/^(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/)
   if (pair) { lat = +pair[1]; lng = +pair[2] }
-  else { lat = Number(a.replace(',', '.')); lng = Number((await ask('Kinh độ (lng)')).replace(',', '.')) }
-  if (!a || !Number.isFinite(lat) || !Number.isFinite(lng)) { console.log(red('  Toạ độ không hợp lệ.')); continue }
+  else { lat = Number(a.replace(',', '.')); lng = Number((await ask(`${REQ} ${bold('Kinh độ (lng)')}`)).replace(',', '.')) }
+  if (!a || !Number.isFinite(lat) || !Number.isFinite(lng)) { console.log(red('  ✗ Toạ độ bắt buộc và phải là số hợp lệ (vd 22.3361 và 103.8438).')); continue }
   break
 }
 

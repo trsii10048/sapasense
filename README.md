@@ -89,6 +89,17 @@ Chạy thử cục bộ: `npm run sync-server`.
 ## Nguồn dữ liệu mùa đẹp
 `src/data/seasons.ts` (24 địa điểm ngoài trời) tổng hợp từ [VinWonders – Đi Sa Pa mùa nào đẹp](https://vinwonders.com/vi/wonderpedia/news/di-sa-pa-mua-nao-dep-lao-cai/) và [Báo Lào Cai – mai anh đào Sa Pa](https://baolaocai.vn/ruc-ro-sac-hoa-mai-anh-dao-tuyet-dep-o-sa-pa-post888464.html), cùng ghi chú trong dữ liệu địa điểm. Đây là mức tham khảo chung; cần đối chiếu thực tế từng năm.
 
+## Nhập nhận xét có sẵn vào dữ liệu đánh giá
+
+100 nhận xét từ `Nhan_xet_SapaSense.docx` nằm ở `sync-server/imported-reviews.json` (mỗi mục: số thứ tự trong file, ngày giờ, số sao, nội dung giữ nguyên). Chỉ có số sao tổng thể và lời nhận xét; các mục Phù hợp / Thực tế / Dễ dùng, tâm trạng, nhóm, ngân sách để trống vì file gốc không có.
+
+```bash
+npm run reviews:import   # tạo sync-server/reviews-import.sql
+npm run reviews:push     # tạo và nạp thẳng vào D1 (cần đã `wrangler login`)
+```
+
+Chạy lại không bị trùng (chỉ thêm khi chưa có đánh giá giống hệt). Xem kết quả ở `/#admin` → Đánh giá. Điểm trung bình các mục con trong Admin bỏ qua ô chưa chấm (giá trị 0).
+
 ## Giấy phép
 Mã nguồn theo giấy phép MIT (xem `LICENSE`). Ảnh trong `public/places/` và dữ liệu địa điểm không thuộc giấy phép này; hãy bảo đảm bạn có quyền sử dụng trước khi công khai.
 

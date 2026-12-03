@@ -382,7 +382,8 @@ function exportReviewsCSV(reviews: Review[]) {
 }
 
 function ReviewsModule({ reviews, notice = '', onDelete }: { reviews: (Review & { id?: number })[]; notice?: string; onDelete?: (id: number) => void }) {
-  const avg = (key: string): string => reviews.length ? (reviews.reduce((s,r)=>s+(r.ratings?.[key]||0),0)/reviews.length).toFixed(1) : '0'
+  // a rating left at 0 means "not rated" (only the overall stars are required), so it is left out of the average
+  const avg = (key: string): string => { const v = reviews.map(r => r.ratings?.[key] || 0).filter(x => x > 0); return v.length ? (v.reduce((s,x)=>s+x,0)/v.length).toFixed(1) : '0' }
   return (
     <div>
       <h2 style={{ fontFamily:"'Playfair Display',serif", fontSize:'1.25rem', marginBottom:'1.1rem', paddingBottom:'0.6rem', borderBottom:`1px solid ${A.border}` }}>⭐ Dữ liệu đánh giá (B4)</h2>
@@ -408,7 +409,7 @@ function ReviewsModule({ reviews, notice = '', onDelete }: { reviews: (Review & 
             {reviews.map((rv,i) => (
               <div key={i} style={{ background:'white', border:`1px solid ${A.border}`, padding:'0.9rem 1rem' }}>
                 <div style={{ display:'flex', justifyContent:'space-between', marginBottom:6 }}>
-                  <div style={{ fontSize:'0.78rem', color:A.muted }}>{rv.mood} · {rv.groupLabel} · {rv.budgetLabel}</div>
+                  <div style={{ fontSize:'0.78rem', color:A.muted }}>{[rv.mood, rv.groupLabel, rv.budgetLabel].filter(Boolean).join(' · ')}</div>
                   <div style={{ fontSize:'0.85rem', color:'#E8A020' }}>{'★'.repeat(rv.ratings?.overall||0)}{'☆'.repeat(5-(rv.ratings?.overall||0))}</div>
                 </div>
                 {rv.comment && <div style={{ fontSize:'0.78rem', color:A.muted, fontStyle:'italic', borderLeft:`2px solid ${A.border}`, paddingLeft:'0.6rem', lineHeight:1.6 }}>"{rv.comment}"</div>}
