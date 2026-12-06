@@ -1,4 +1,4 @@
-# SapaSense 🏔
+# SapaSense 
 
 > Hệ thống gợi ý lộ trình du lịch Sa Pa (Lào Cai) cá nhân hóa theo ngữ cảnh tức thời và thời tiết thời gian thực.
 > Hướng dẫn triển khai đầy đủ: xem [DEPLOY.md](DEPLOY.md).
