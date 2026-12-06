@@ -5,7 +5,6 @@ import { d1Api } from '../../../sync-server/db'
 import { sqliteD1 } from '../../../sync-server/sqlite-shim'
 
 const items = JSON.parse(readFileSync(new URL('../../../sync-server/imported-reviews.json', import.meta.url), 'utf8')) as ImportedReview[]
-const schema = readFileSync(new URL('../../../sync-server/schema.sql', import.meta.url), 'utf8')
 
 describe('import nhận xét (Nhan_xet_SapaSense.docx)', () => {
   it('has 100 reviews with valid stars and a comment', () => {
@@ -14,7 +13,7 @@ describe('import nhận xét (Nhan_xet_SapaSense.docx)', () => {
     for (const i of items) { expect(i.ratings.overall).toBeGreaterThanOrEqual(1); expect(i.ratings.overall).toBeLessThanOrEqual(5); expect(i.comment.length).toBeGreaterThan(0) }
   })
   it('loads into the reviews table, and running it twice adds nothing', async () => {
-    const db = sqliteD1(); await db.exec(schema)
+    const db = sqliteD1();
     const api = d1Api(db)
     const { sql, count } = buildSql(items)
     expect(count).toBe(100)
